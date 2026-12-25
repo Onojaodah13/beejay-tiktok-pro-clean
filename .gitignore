@@ -1,0 +1,4 @@
+source/
+*.png
+*.log
+verify.js
