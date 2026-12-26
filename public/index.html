@@ -65,10 +65,6 @@ ul{margin:0 0 18px;padding-left:20px;color:var(--mute)}li{margin-bottom:6px}
 .url{display:block;font-size:14px;word-break:break-all;margin:0 0 4px}
 .links{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 10px}
 .links a.ghost{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:8px;font-size:14px;font-weight:500;text-decoration:none}
-.bind{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0 0;padding:12px 14px;background:var(--bg);border:1px solid var(--line);border-radius:8px}
-.bind span{font-size:14px;color:var(--mute);width:100%}
-.bind code{font:600 20px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;color:var(--acc);margin-right:auto}
-.copy{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--ink);font:500 14px Inter,system-ui,sans-serif;cursor:pointer}
 .switch{display:block;width:100%;margin-top:18px}
 .thanks{margin:18px 0 0;color:var(--ink)}
 </style>
@@ -81,12 +77,12 @@ ul{margin:0 0 18px;padding-left:20px;color:var(--mute)}li{margin-bottom:6px}
     <article>
       <h2>iPhone Users Guide</h2>
       <b>6 steps + common errors</b>
-      <p>Change your region and time to US, connect to a US VPN, download TikTok Pro, sign up and bind your code.</p>
+      <p>Change your region and time to US, connect to a US VPN, download TikTok Pro, sign up.</p>
     </article>
     <article>
       <h2>Android Users Guide</h2>
       <b>9 steps + important notes</b>
-      <p>Remove SIM cards, set US settings, use a VPN, create a new account, download TikTok Pro and bind your code.</p>
+      <p>Remove SIM cards, set US settings, use a VPN, create a new account, download TikTok Pro and join the activity.</p>
     </article>
   </div>
   <p>Do the three steps once to unlock the full guide.</p>
@@ -154,7 +150,6 @@ ul{margin:0 0 18px;padding-left:20px;color:var(--mute)}li{margin-bottom:6px}
         <div class="g">
           <h3>Step 5. Sign up only with Google or Apple ID.</h3>
           <p>Or create a TikTok account on normal TikTok then use the details to log in on TikTok pro</p>
-          <div class="bind"><span>After you log in, make sure to bind this code:</span><code>106026824</code><button class="copy" type="button" data-copy="106026824">Copy</button></div>
         </div>
         <div class="g">
           <h3>Step 6. Go spin and collect points</h3>
@@ -250,13 +245,11 @@ ul{margin:0 0 18px;padding-left:20px;color:var(--mute)}li{margin-bottom:6px}
           </ul>
         </div>
         <div class="g">
-          <h3>STEP 9: Join the Activity &amp; Bind Code</h3>
+          <h3>STEP 9: Join the Activity</h3>
           <ul>
             <li>Once you're inside your account, return to <a class="tt" href="https://pro.tiktok.com/t/ZP9mJ3sVatHh4-tQmZI/" target="_blank" rel="noopener">the download link</a> and click it again.
               <a class="url tt" href="https://pro.tiktok.com/t/ZP9mJ3sVatHh4-tQmZI/" target="_blank" rel="noopener">https://pro.tiktok.com/t/ZP9mJ3sVatHh4-tQmZI/</a></li>
             <li>Follow the prompt and click JOIN ACTIVITY if it appears.</li>
-            <li>Then bind this code:
-              <div class="bind"><code>106026824</code><button class="copy" type="button" data-copy="106026824">Copy</button></div></li>
           </ul>
         </div>
         <div class="g">
@@ -328,17 +321,6 @@ document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>show
 document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>{
   showTab(b.dataset.goto);
   document.querySelector('.tabs').scrollIntoView({behavior:'smooth',block:'start'});
-}));
-document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{
-  const code=b.dataset.copy;
-  let ok=false;
-  try{await navigator.clipboard.writeText(code);ok=true}catch{}
-  if(!ok){
-    const t=document.createElement('textarea');t.value=code;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';
-    document.body.appendChild(t);t.select();try{ok=document.execCommand('copy')}catch{}t.remove();
-  }
-  b.textContent=ok?'Copied ✓':'Copy';
-  setTimeout(()=>{b.textContent='Copy'},1800);
 }));
 }
 </script>
